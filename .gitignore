@@ -1,4 +1,12 @@
 node_modules/
+.DS_Store
+
+# Secrets
 .env
 .env.*
-.DS_Store
+!.env.example
+*.pem
+*.key
+
+# Logs
+npm-debug.log*

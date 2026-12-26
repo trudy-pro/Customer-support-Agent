@@ -33,6 +33,19 @@ This project explores how AI agents can improve customer support by dynamically 
 | RAG | Knowledge retrieval and grounded generation |
 | Tool Calling | Dynamic execution of retrieval tools |
 
+## Setup & Security
+
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill in your keys. `.env` is git-ignored, so **never commit it**.
+3. Enable the secret-blocking pre-commit hook (once per clone): `git config core.hooksPath .githooks`
+4. `npm start` (loads `.env` automatically via `node --env-file-if-exists`).
+
+Notes:
+- `SUPABASE_SERVICE_ROLE_KEY` bypasses Row Level Security. Keep it on the server only and never use it in `public/` client code.
+- The server only serves files in `public/`, so `.env` and the server code can't be downloaded from the site.
+- If a key ever gets pushed, **rotate it immediately** in the OpenAI / Supabase dashboard. Deleting the commit isn't enough.
+- On GitHub, turn on **Settings → Code security → Secret scanning & Push protection**.
+
 ## How It Works
 
 1. The user submits a customer support question.
