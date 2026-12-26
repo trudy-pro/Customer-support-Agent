@@ -39,7 +39,7 @@ export const knowledgeBaseTool = tool({
       if (matchError) {
         console.error('[Tool:KB] Error matching documents:', matchError);
         // Return an error message that the LLM can understand
-        return { error: `Database query failed: ${matchError.message}` };
+        return { error: 'Knowledge base lookup failed.' };
       }
 
       if (!documents || documents.length === 0) {
@@ -56,7 +56,7 @@ export const knowledgeBaseTool = tool({
     } catch (error) {
       console.error('[Tool:KB] Error during execution:', error);
       return {
-        error: `Failed to execute knowledge base retrieval: ${error.message}`,
+        error: 'Knowledge base lookup failed.',
       };
     }
   },
